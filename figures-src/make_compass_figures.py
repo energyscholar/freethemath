@@ -202,17 +202,12 @@ def figure_f2():
     fig = plt.figure(figsize=(8.4, 5.6))
     gs = fig.add_gridspec(2, 3, height_ratios=[1.15, 1], wspace=0.12,
                           hspace=0.12, left=0.03, right=0.97, top=0.97,
-                          bottom=0.17)
+                          bottom=0.12)
     ax_g = fig.add_subplot(gs[0, :])
     draw_gauge(ax_g, NEEDLE_POS)
     ax_g.text(-1.22, 0.95, "how far from\nthe edge?", ha="left", va="top",
               color=HEAD, fontsize=11, fontweight="semibold")
-    axes = draw_strip(fig, [gs[1, 0], gs[1, 1], gs[1, 2]])
-    # a marker under the strip at the system's position
-    left = axes[0].get_position().x0
-    right = axes[2].get_position().x1
-    x = left + NEEDLE_POS * (right - left)
-    fig.text(x, 0.015, "▲ this system", ha="center", color=HEAD, fontsize=10)
+    draw_strip(fig, [gs[1, 0], gs[1, 1], gs[1, 2]])
     return [save_svg(fig, "compass-f2.svg")]
 
 
@@ -291,24 +286,24 @@ def figure_f4():
     tang = np.gradient(line, axis=0)
     norm = np.column_stack([-tang[:, 1], tang[:, 0]])   # points into the order
     norm /= np.linalg.norm(norm, axis=1, keepdims=True)
-    offset = 0.045
-    dev = 0.024 * np.sin(np.linspace(0, 5 * np.pi, len(line)))
-    dev += 0.004 * gaussian_filter(rng.standard_normal(len(line)), 3)
-    target = line + norm * offset
+    offset = 0.024
+    dev = 0.012 * np.sin(np.linspace(0, 5 * np.pi, len(line)))
+    dev += 0.002 * gaussian_filter(rng.standard_normal(len(line)), 3)
     path = line + norm * (offset + dev)[:, None]
     ax.plot(path[:, 0], path[:, 1], color=GREEN, lw=2.0, ls=(0, (5, 2)))
     ax.add_patch(FancyArrowPatch(path[-2], path[-1] + (path[-1] - path[-2]) * 4,
                                  arrowstyle="-|>", mutation_scale=14,
                                  color=GREEN, lw=2.0))
-    # correction arrows where the path strays furthest from its target
+    # correction arrows where the path strays furthest from the edge:
+    # short white arrows from just above the path down toward the edge line
     idx = [i for i in range(1, len(dev) - 1)
-           if abs(dev[i]) > abs(dev[i - 1]) and abs(dev[i]) >= abs(dev[i + 1])]
+           if dev[i] > 0 and dev[i] > dev[i - 1] and dev[i] >= dev[i + 1]]
     for i in idx:
-        p = path[i]
-        q = target[i]
-        ax.add_patch(FancyArrowPatch(p, p + (q - p) * 0.9,
-                                     arrowstyle="-|>", mutation_scale=12,
-                                     color=HEAD, lw=1.5))
+        start = line[i] + norm[i] * (offset + dev[i] + 0.05)
+        end = line[i] + norm[i] * 0.006
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>",
+                                     mutation_scale=11, shrinkA=0, shrinkB=0,
+                                     color=HEAD, lw=1.5, zorder=6))
     ax.text(0.06, 0.68, "steered, and held\njust on the ordered\nside of the edge",
             color=HEAD, fontsize=9.5, ha="left", va="top")
     ax.text(0.36, 0.56, "path", color=GREEN, fontsize=10.5)
