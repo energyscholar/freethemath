@@ -103,6 +103,42 @@ details.more > summary .what { color: var(--muted); margin-left: 0.3rem; }
 details.more[open] > summary { margin-bottom: 0.6rem; }
 details.more p { font-size: 0.95rem; }
 
+/* The toy: a live phase transition */
+.toy { background: var(--card); border: 1px solid #334155; border-radius: 12px; margin: 1.5rem 0; padding: 1rem 1rem 0; color: #cbd5e1; }
+.toy h4 { color: #f1f5f9; font-size: 1.05rem; font-weight: 650; text-align: center; margin: 0 0 0.2rem; }
+.toy .toy-invite { text-align: center; font-size: 0.95rem; color: #cbd5e1; margin: 0 auto 0.6rem; max-width: 34em; }
+.toy-gauge { display: block; width: 230px; max-width: 70%; height: auto; margin: 0 auto 0.4rem; }
+.toy-gauge .needle { transition: transform 0.12s linear; }
+.toy-stage { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid #334155; background: #0b1120; aspect-ratio: 8 / 5; }
+.toy-stage canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; touch-action: pan-y; }
+.toy-state { position: absolute; left: 0.6rem; bottom: 0.5rem; font-size: 0.78rem; color: #f1f5f9; background: rgba(15,23,42,0.72); padding: 0.15rem 0.55rem; border-radius: 999px; pointer-events: none; }
+.toy-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.2rem; padding: 0.9rem 0 1rem; font-size: 0.85rem; }
+.toy-controls .wide { grid-column: 1 / -1; }
+.toy-controls label, .toy-controls .lbl { display: block; color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+.toy-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.toy button { font: inherit; font-size: 0.88rem; color: #f1f5f9; background: #0f172a; border: 1px solid #475569; border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.toy button:hover { border-color: #94a3b8; }
+.toy button[aria-pressed="true"] { background: #f59e0b; border-color: #f59e0b; color: #0f172a; font-weight: 600; }
+.toy button:focus-visible, .toy input:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+.toy input[type=range] { width: 100%; accent-color: #f59e0b; }
+.temp-wrap { position: relative; padding-bottom: 0.2rem; }
+.temp-wrap .edge-mark { position: absolute; top: 1.55rem; transform: translateX(-50%); font-size: 0.75rem; color: #f59e0b; white-space: nowrap; pointer-events: none; }
+.temp-wrap .edge-mark::before { content: ""; display: block; width: 2px; height: 0.55rem; background: #f59e0b; margin: 0 auto 0.1rem; }
+.temp-ends { display: flex; justify-content: space-between; font-size: 0.78rem; color: #94a3b8; margin-top: 0.1rem; }
+.seg { display: inline-flex; border: 1px solid #475569; border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 0.3rem 0.85rem; }
+.swatches { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.swatches button { padding: 0; width: 2.6rem; height: 1.6rem; border-radius: 6px; overflow: hidden; display: flex; border: 2px solid #334155; }
+.swatches button span { flex: 1; }
+.swatches button[aria-pressed="true"] { border-color: #f59e0b; background: none; }
+.toy figcaption { margin: 0 -1rem; }
+.toy-fallback img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .toy { padding: 0.8rem 0.7rem 0; }
+  .toy figcaption { margin: 0 -0.7rem; }
+  .toy-controls { grid-template-columns: 1fr; gap: 0.8rem; }
+  .toy-stage { aspect-ratio: 1 / 1; }
+}
 /* Comparison table */
 .table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
 table.compare { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
@@ -176,12 +212,61 @@ footer p { margin: 0 auto 0.6rem; }
 
 <section id="middle">
   <h3>Order, disorder, and the interesting middle</h3>
-  <p>At about 1:45, Sabine pours milk into coffee. At first the two sit apart: tidy, and simple. At the end they are fully mixed: uniform, and simple again. The swirls in between are the interesting part. Complexity, she says, sits <q>between strict order and maximum disorder</q>.</p>
-  <p>The coffee is an analogy for <em>in between</em>, not a critical point. Physics has a sharper version of the same picture. Take a magnet. When it is cold, its tiny atomic magnets all line up: order. When it is hot, they point every which way: disorder. Going from one to the other is a <span class="tip" tabindex="0">phase transition<span class="tt">A change in a material's overall behaviour when a setting crosses a threshold, like water freezing or a magnet losing its magnetism.</span></span>.</p>
+  <p>At about 1:45, Sabine pours milk into coffee. First they sit apart; at the end they are fully mixed. Both are simple. The swirls in between are the interesting part. Complexity, she says, sits <q>between strict order and maximum disorder</q>.</p>
+  <p>The coffee is an analogy for <em>in between</em>, not a critical point. Physics has a sharper version. Take a magnet. When it is cold, its tiny atomic magnets all line up: order. When it is hot, they point every which way: disorder. Going between them is a <span class="tip" tabindex="0">phase transition<span class="tt">A change in a material's overall behaviour when a setting crosses a threshold, like water freezing or a magnet losing its magnetism.</span></span>.</p>
   <p>At one exact temperature in between, the magnet sits at its critical point. Patches of aligned atoms form at every size. Being poised at that point is called <span class="tip" tabindex="0">criticality<span class="tt">The state of a system poised exactly at the boundary between two kinds of behaviour, such as order and disorder.</span></span>.</p>
   <figure>
     <img src="../img/compass-f1.svg" width="605" height="259" alt="Three square snapshots of a simulated magnet. Left: almost every cell is the same colour, all aligned. Middle, outlined in amber: patches of both colours in every size, from single cells to large blobs. Right: a fine speckle of both colours with no large patches.">
     <figcaption><span class="tag">Simulated</span>Three snapshots of a simple model magnet. Cold (left) it is ordered; hot (right) it is disordered; at the critical point (middle) it forms patches of every size.</figcaption>
+  </figure>
+  <figure class="toy" id="toy" aria-labelledby="toy-title">
+    <h4 id="toy-title">Paint with a phase transition</h4>
+    <p class="toy-invite">Here it is live, with up to four colours. Slide toward the edge and watch the patches grow. Leave it alone and it paints.</p>
+    <div class="toy-live" hidden>
+      <svg class="toy-gauge" viewBox="0 0 240 150" role="img" aria-label="Gauge: how far the toy is from the edge">
+        <path d="M 30 120 A 90 90 0 0 1 106.0 31.1" fill="none" stroke="#3b82f6" stroke-width="16"/>
+        <path d="M 106.0 31.1 A 90 90 0 0 1 134.0 31.1" fill="none" stroke="#f59e0b" stroke-width="16"/>
+        <path d="M 134.0 31.1 A 90 90 0 0 1 210 120" fill="none" stroke="#94a3b8" stroke-width="16"/>
+        <text x="120" y="14" text-anchor="middle" fill="#f59e0b" font-size="12">the edge</text>
+        <text x="30" y="142" text-anchor="middle" fill="#60a5fa" font-size="12">ordered</text>
+        <text x="210" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">disordered</text>
+        <g class="needle" transform="rotate(0 120 120)"><line x1="120" y1="120" x2="120" y2="44" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="120" cy="120" r="7" fill="#f8fafc"/>
+      </svg>
+      <div class="toy-stage">
+        <canvas aria-label="A live, colourful lattice. Cold, it settles into large single-colour regions; at the edge, patches of every size swirl and merge; hot, it is fine noise."></canvas>
+        <span class="toy-state" aria-live="polite"></span>
+      </div>
+      <div class="toy-controls">
+        <div class="wide temp-wrap">
+          <label for="toy-temp">Temperature</label>
+          <input id="toy-temp" type="range" min="0" max="1000" step="1" value="444">
+          <span class="edge-mark">the edge</span>
+          <div class="temp-ends"><span>ordered ←</span><span>→ disordered</span></div>
+        </div>
+        <div>
+          <span class="lbl" id="toy-q-lbl">Colours</span>
+          <div class="seg" role="group" aria-labelledby="toy-q-lbl">
+            <button type="button" data-q="2" aria-pressed="false">2</button><button type="button" data-q="3" aria-pressed="true">3</button><button type="button" data-q="4" aria-pressed="false">4</button>
+          </div>
+        </div>
+        <div>
+          <span class="lbl" id="toy-pal-lbl">Palette</span>
+          <div class="swatches" role="group" aria-labelledby="toy-pal-lbl"></div>
+        </div>
+        <div>
+          <label for="toy-speed">Speed</label>
+          <input id="toy-speed" type="range" min="1" max="5" step="1" value="3">
+        </div>
+        <div class="toy-buttons" style="align-self:end">
+          <button type="button" class="b-play" aria-pressed="false">Pause</button>
+          <button type="button" class="b-hold" aria-pressed="false">Hold it near the edge</button>
+          <button type="button" class="b-art" aria-pressed="false">Art mode</button>
+        </div>
+      </div>
+    </div>
+    <noscript><div class="toy-fallback"><img src="../img/compass-f1.svg" width="605" height="259" alt="Three square snapshots of a simulated magnet: all aligned when cold, patches of every size at the critical point, fine speckle when hot."></div></noscript>
+    <figcaption><span class="tag">Simulated, live</span>A Potts model, a magnet whose atoms can take two, three or four colours, like milk swirling into coffee. Cold it orders; hot it is disordered; at the edge patches of every size form. “Hold it near the edge” steers the temperature back to just on the ordered side whenever it drifts. In this toy we know exactly where the edge is. The real Compass is designed to find it from a system's data, without being told.</figcaption>
   </figure>
   <p class="posit">Here is the idea this page is built on. Criticality is the point of greatest complexity, between the ordered and the disordered state.</p>
   <p>It has strong support, but it is not settled fact.</p>
@@ -219,8 +304,7 @@ footer p { margin: 0 auto 0.6rem; }
 
 <section id="tiller">
   <h3>A tiller: staying on the edge</h3>
-  <p>Finding the edge is half the job. Real systems drift.</p>
-  <p>So the Compass has a second aim. It is designed to give <span class="tip" tabindex="0">feedback<span class="tt">Information about a system's current state, handed back so it can change what happens next.</span></span> while the system runs, so that a person or a controller can follow the edge. Think of a hand on a tiller, making small corrections as the boat drifts.</p>
+  <p>Real systems drift, so the Compass has a second aim. It is designed to give <span class="tip" tabindex="0">feedback<span class="tt">Information about a system's current state, handed back so it can change what happens next.</span></span> while the system runs, so that a person or a controller can follow the edge. Think of a hand on a tiller, making small corrections as the boat drifts.</p>
   <p>That means the Compass is meant to be an active tool, not just a passive measuring instrument. It is designed to steer a system and hold it near the edge, just <span class="tip" tabindex="0">subcritical<span class="tt">Just on the ordered side of the edge.</span></span>, which is where living brains appear to sit.<sup><a class="fn" href="#n6">6</a></sup></p>
   <figure class="narrow">
     <img src="../img/compass-f4.svg" width="461" height="360" alt="The two-setting map again. A dashed green path runs along the amber edge between one kind of order and disorder, staying just inside the ordered side and heading toward the meeting point. Where it drifts away from the edge, short white arrows point from the path down toward the edge line. A label reads: steered, and held just on the ordered side of the edge.">
@@ -318,5 +402,205 @@ footer p { margin: 0 auto 0.6rem; }
   <p>Figures are generated from simulated or schematic data. <a href="../">Free The Math</a></p>
 </footer>
 </div>
+<script>
+/* Paint with a phase transition: a live 2D q-state Potts model (heat-bath, checkerboard).
+   Vanilla JS, no libraries, no network. J = k = 1, so the edge is T_c = 1/ln(1 + sqrt(q)). */
+(function () {
+  "use strict";
+  var fig = document.getElementById("toy");
+  if (!fig || !window.requestAnimationFrame) return;
+  var live = fig.querySelector(".toy-live");
+  live.hidden = false;
+
+  var canvas = fig.querySelector("canvas"), ctx = canvas.getContext("2d");
+  var stage = fig.querySelector(".toy-stage"), stateEl = fig.querySelector(".toy-state");
+  var needle = fig.querySelector(".needle");
+  var tempIn = document.getElementById("toy-temp"), speedIn = document.getElementById("toy-speed");
+  var bPlay = fig.querySelector(".b-play"), bHold = fig.querySelector(".b-hold"), bArt = fig.querySelector(".b-art");
+  var qBtns = fig.querySelectorAll("[data-q]"), swatchBox = fig.querySelector(".swatches");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Temperature slider: 0..1000 maps to T/T_c from 0.6 to 1.5; the edge sits at 444. */
+  var R0 = 0.6, R1 = 1.5, HOLD = 0.94;
+  function toRatio(v) { return R0 + (R1 - R0) * v / 1000; }
+  function toSlider(r) { return Math.round(1000 * (r - R0) / (R1 - R0)); }
+  var mark = fig.querySelector(".edge-mark");
+  mark.style.left = "calc(" + (100 * (1 - R0) / (R1 - R0)).toFixed(2) + "% + " + (8 - 16 * (1 - R0) / (R1 - R0)).toFixed(1) + "px)";
+
+  var PALETTES = [
+    { name: "Coffee and milk", c: ["#2a1810", "#8a5a3b", "#d8b48c", "#f6ece0"] },
+    { name: "Ocean", c: ["#0b2a6f", "#0891b2", "#7dd3fc", "#fde68a"] },
+    { name: "Aurora", c: ["#1e1b4b", "#7c3aed", "#10b981", "#fef08a"] },
+    { name: "Ember", c: ["#3b0a0a", "#c2410c", "#f59e0b", "#fff7d6"] }
+  ];
+  var PICK = { 2: [0, 3], 3: [0, 2, 3], 4: [0, 1, 2, 3] };
+  function hex(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+
+  /* State */
+  var narrow = stage.clientWidth < 500;
+  var W = narrow ? 160 : 256, H = narrow ? 160 : 160, NS = W * H;
+  var s = new Uint8Array(NS), q = 3, ratio = 0.99, sweepAcc = 0;
+  var playing = !reduce, hold = false, art = false, touched = false, idleT0 = performance.now();
+  var palIdx = 0, palFrom = null, palT = 1, artT0 = 0, lastPalSwap = 0;
+  var drift = 0, seed = 20261201 >>> 0;
+  function rnd() { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }
+  for (var i = 0; i < NS; i++) s[i] = (rnd() * q) | 0;
+
+  var off = document.createElement("canvas"); off.width = W; off.height = H;
+  var octx = off.getContext("2d"), img = octx.createImageData(W, H), px = new Uint32Array(img.data.buffer);
+  var lut = new Uint32Array(4), cur = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
+
+  function tc() { return 1 / Math.log(1 + Math.sqrt(q)); }
+
+  /* One heat-bath sweep, checkerboard order, periodic edges. */
+  var w = new Float64Array(5), p = new Float64Array(4);
+  function sweep() {
+    var beta = 1 / (ratio * tc());
+    for (var n = 0; n < 5; n++) w[n] = Math.exp(beta * n);
+    for (var par = 0; par < 2; par++) {
+      for (var y = 0; y < H; y++) {
+        var up = ((y + H - 1) % H) * W, dn = ((y + 1) % H) * W, row = y * W;
+        for (var x = (y + par) & 1; x < W; x += 2) {
+          var l = s[row + (x + W - 1) % W], r = s[row + (x + 1) % W], u = s[up + x], d = s[dn + x];
+          var tot = 0;
+          for (var k = 0; k < q; k++) {
+            var c = (l === k) + (r === k) + (u === k) + (d === k);
+            tot += w[c]; p[k] = tot;
+          }
+          var z = rnd() * tot, kk = 0;
+          while (kk < q - 1 && z > p[kk]) kk++;
+          s[row + x] = kk;
+        }
+      }
+    }
+  }
+
+  /* Colours, with a slow crossfade when the palette changes. */
+  function colours() {
+    var to = PALETTES[palIdx].c, pick = PICK[q];
+    for (var k = 0; k < q; k++) {
+      var b = hex(to[pick[k]]), a = palFrom ? hex(palFrom[pick[k]]) : b, t = palT * palT * (3 - 2 * palT);
+      cur[k] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+      lut[k] = (255 << 24) | ((cur[k][2] | 0) << 16) | ((cur[k][1] | 0) << 8) | (cur[k][0] | 0);
+    }
+  }
+
+  function fit() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cw = Math.round(stage.clientWidth * dpr), ch = Math.round(stage.clientHeight * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; return true; }
+    return false;
+  }
+
+  function draw(alpha) {
+    colours();
+    for (var i = 0; i < NS; i++) px[i] = lut[s[i]];
+    octx.putImageData(img, 0, 0);
+    /* crisp cells normally; in art mode a smooth upscale lets the blend read as marbling */
+    ctx.imageSmoothingEnabled = art;
+    ctx.imageSmoothingQuality = "high";
+    ctx.globalAlpha = alpha;
+    /* cover the stage, keep cells square */
+    var sc = Math.max(canvas.width / W, canvas.height / H), dw = W * sc, dh = H * sc;
+    ctx.drawImage(off, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+    ctx.globalAlpha = 1;
+  }
+
+  function gauge() {
+    var pos = 0.5 + 0.5 * Math.tanh(3 * (ratio - 1));
+    needle.setAttribute("transform", "rotate(" + ((pos - 0.5) * 180).toFixed(1) + " 120 120)");
+    var d = ratio - 1, txt;
+    if (Math.abs(d) < 0.02) txt = "at the edge";
+    else if (d < 0) txt = (d > -0.1 ? "just on the ordered side" : "ordered");
+    else txt = (d < 0.1 ? "just on the disordered side" : "disordered");
+    if (art) txt = "art mode · " + txt;
+    else if (hold) txt = "holding · " + txt;
+    if (stateEl.textContent !== txt) stateEl.textContent = txt;
+  }
+
+  function setPressed(b, v) { b.setAttribute("aria-pressed", v ? "true" : "false"); }
+  function syncButtons() {
+    bPlay.textContent = playing ? "Pause" : "Play"; setPressed(bPlay, !playing);
+    setPressed(bHold, hold); setPressed(bArt, art);
+    for (var i = 0; i < qBtns.length; i++) setPressed(qBtns[i], +qBtns[i].getAttribute("data-q") === q);
+    var sw = swatchBox.children;
+    for (var j = 0; j < sw.length; j++) setPressed(sw[j], j === palIdx);
+  }
+
+  function setPalette(i) { if (i === palIdx) return; palFrom = PALETTES[palIdx].c.slice(); palIdx = i; palT = 0; }
+  PALETTES.forEach(function (pl, i) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", pl.name); b.title = pl.name;
+    pl.c.forEach(function (c) { var sp = document.createElement("span"); sp.style.background = c; b.appendChild(sp); });
+    b.addEventListener("click", function () { userInput(); setPalette(i); refresh(); });
+    swatchBox.appendChild(b);
+  });
+
+  /* Any input leaves art mode; art mode starts by itself only if the toy is never touched. */
+  function userInput() { touched = true; if (art) { art = false; } }
+  function refresh() { syncButtons(); gauge(); if (!playing) { palT = 1; draw(1); } }
+
+  tempIn.addEventListener("input", function () { userInput(); ratio = toRatio(+tempIn.value); refresh(); });
+  speedIn.addEventListener("input", function () { userInput(); refresh(); });
+  for (var b = 0; b < qBtns.length; b++) qBtns[b].addEventListener("click", function () {
+    userInput();
+    var nq = +this.getAttribute("data-q");
+    if (nq !== q) { for (var i = 0; i < NS; i++) s[i] = s[i] % nq; q = nq; }
+    refresh();
+  });
+  bPlay.addEventListener("click", function () { touched = true; playing = !playing; if (playing) loop.kick(); refresh(); });
+  bHold.addEventListener("click", function () { userInput(); hold = !hold; if (hold && !playing) { playing = true; loop.kick(); } refresh(); });
+  bArt.addEventListener("click", function () {
+    touched = true; art = !art; hold = art ? false : hold;
+    if (art) { artT0 = performance.now(); if (!playing) { playing = true; loop.kick(); } }
+    refresh();
+  });
+
+  /* Pause the work while the toy is off screen. */
+  var visible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) loop.kick(); }).observe(fig);
+  }
+
+  var SPEED = [0, 0.25, 0.5, 1, 2, 3];
+  var frames = 0, fpsT0 = performance.now();
+  var loop = (function () {
+    var running = false;
+    function frame(now) {
+      if (!playing || !visible) { running = false; draw(1); return; }
+      /* art mode: wander slowly back and forth across the edge, and change palette now and then */
+      if (!touched && !reduce && !art && now - idleT0 > 8000) { art = true; artT0 = now; syncButtons(); }
+      if (art) {
+        var t = (now - artT0) / 1000;
+        ratio = 1 + 0.16 * Math.sin(2 * Math.PI * t / 46) + 0.05 * Math.sin(2 * Math.PI * t / 13.7);
+        tempIn.value = toSlider(ratio);
+        if (now - lastPalSwap > 24000 && palT >= 1) { lastPalSwap = now; setPalette((palIdx + 1) % PALETTES.length); syncButtons(); }
+      } else if (hold) {
+        /* a slow random drift, and a gentle feedback pull back to just below the edge */
+        drift = drift * 0.985 + (rnd() - 0.5) * 0.0016;
+        ratio += drift + 0.025 * (HOLD - ratio);
+        ratio = Math.min(R1, Math.max(R0, ratio));
+        tempIn.value = toSlider(ratio);
+      }
+      if (palT < 1) palT = Math.min(1, palT + 1 / 150);
+      sweepAcc += SPEED[+speedIn.value];
+      while (sweepAcc >= 1) { sweep(); sweepAcc -= 1; }
+      draw(art ? 0.22 : 0.6);
+      gauge();
+      frames++;
+      if (now - fpsT0 > 2000) { fig.setAttribute("data-fps", (1000 * frames / (now - fpsT0)).toFixed(1)); frames = 0; fpsT0 = now; }
+      requestAnimationFrame(frame);
+    }
+    return { kick: function () { if (!running && playing && visible) { running = true; requestAnimationFrame(frame); } } };
+  })();
+
+  window.addEventListener("resize", function () { if (fit()) draw(1); });
+
+  /* Warm up near the edge so the first frame already shows patches. */
+  for (var n = 0; n < (reduce ? 400 : 60); n++) sweep();
+  fit(); draw(1); syncButtons(); gauge();
+  tempIn.value = toSlider(ratio);
+  loop.kick();
+})();
+</script>
 </body>
 </html>
