@@ -93,6 +93,14 @@ figcaption { font-size: 0.85rem; color: #94a3b8; padding: 0.6rem 1rem 0.8rem; bo
 .posit { border-left: 3px solid var(--amber); padding: 0.4rem 0 0.4rem 1.1rem; margin: 1.5rem 0; color: var(--heading); }
 .footnote { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
 
+/* Comparison table */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table.compare { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+table.compare th, table.compare td { border-bottom: 1px solid var(--dim); padding: 0.45rem 0.5rem; vertical-align: top; }
+table.compare thead th { color: var(--heading); font-weight: 600; text-align: center; }
+table.compare tbody th { text-align: left; font-weight: 500; color: var(--text); }
+table.compare td { text-align: center; }
+
 /* Contact */
 .byline { font-size: 0.98rem; }
 .byline .name { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
@@ -222,7 +230,19 @@ footer p { margin: 0 auto 0.6rem; }
   <p>The best-known claim that evolution pushes systems to the edge of chaos did not hold up when it was re-tested,<sup><a class="fn" href="#n9" id="r9">9</a></sup> and whether complexity really peaks at a critical point is still an open question.<sup><a class="fn" href="#fn-edge" id="r-edge">*</a></sup></p>
   <p>Whether the complexity systems actually achieve also peaks at criticality is an open question in science. The Criticality Compass is a tool built to explore this open question. It sits inside the larger one Sabine names: understanding complexity is the biggest gap in science, and the Compass is a new tool intended to explore that gap, not to close it.</p>
   <p>The Compass itself is a design. The published design note describes its first stage: a verdict of <em>at the edge, not at it, or can't tell yet</em>, for edges with several settings.<sup><a class="fn" href="#n7">7</a></sup> Reading a distance and steering along the edge are the design's further goals. Nothing in it has yet been shown to work.</p>
-  <!-- OA4 -->
+  <p>Related ideas exist: researchers have shown, mostly in computer models, that feedback can keep a single system near its critical point.<sup><a class="fn" href="#n10" id="r10">10</a></sup> To our knowledge there is no ready-to-use tool that does this for real systems with several settings, and that is the gap in tools the Compass is designed to fill.</p>
+  <div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">Watches for warning signs</th><th scope="col">Reads distance from the edge</th><th scope="col">Handles several settings</th><th scope="col">Steers the system</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Early-warning toolkits, e.g. ewstools<sup><a class="fn" href="#n11" id="r11">11</a></sup></th><td>✓</td><td>partly</td><td>✗</td><td>✗</td></tr>
+      <tr><th scope="row">Feedback-to-criticality method<sup><a class="fn" href="#n10">10</a></sup> (shown in computer models)</th><td>✓</td><td>✓</td><td>✗</td><td>✓</td></tr>
+      <tr><th scope="row">Criticality Compass (designed to)</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    </tbody>
+  </table>
+  </div>
   <p>The Compass is a tool, not a discovery. Nobody yet knows what will be found with it. It is intended to be shared with other scientists, and the author hopes that others will use it to make important discoveries about complexity.</p>
   <p class="footnote" id="fn-edge">* <em>Edge of chaos</em> (from the study of dynamics) and <em>critical point</em> (from the study of phase transitions) are related ideas, not the same idea. This page uses the critical point. <a href="#r-edge" aria-label="Back to text">↑</a></p>
 </section>
@@ -239,6 +259,8 @@ footer p { margin: 0 auto 0.6rem; }
     <li id="n7">B. Stephenson, <em>The Criticality Compass: design of an instrument for finding and following multivariate criticality — design note</em>, v0.1, Zenodo (2026). <a class="doi" href="https://doi.org/10.5281/zenodo.23965604">doi:10.5281/zenodo.23965604</a> <a href="#r7" aria-label="Back to text">↑</a></li>
     <li id="n8">D. Peak, J. D. West, S. M. Messinger &amp; K. A. Mott, “Evidence for complex, collective dynamics and emergent, distributed computation in plants”, <em>PNAS</em> 101(4):918–922 (2004). <a class="doi" href="https://doi.org/10.1073/pnas.0307811100">doi:10.1073/pnas.0307811100</a> <a href="#r8" aria-label="Back to text">↑</a></li>
     <li id="n9">M. Mitchell, P. T. Hraber &amp; J. P. Crutchfield, “Revisiting the edge of chaos: evolving cellular automata to perform computations”, <em>Complex Systems</em> 7(2):89–130 (1993). <a href="#r9" aria-label="Back to text">↑</a></li>
+    <li id="n10">D. R. Chialvo, S. A. Cannas, T. S. Grigera, D. A. Martin &amp; D. Plenz, “Controlling a complex system near its critical point via temporal correlations”, <em>Scientific Reports</em> 10:12145 (2020). <a class="doi" href="https://doi.org/10.1038/s41598-020-69154-0">doi:10.1038/s41598-020-69154-0</a> <a href="#r10" aria-label="Back to text">↑</a></li>
+    <li id="n11">T. M. Bury, “ewstools: A Python package for early warning signals of bifurcations in time series data”, <em>Journal of Open Source Software</em> 8(82):5038 (2023). <a class="doi" href="https://doi.org/10.21105/joss.05038">doi:10.21105/joss.05038</a> <a href="#r11" aria-label="Back to text">↑</a></li>
   </ol>
 </section>
 
