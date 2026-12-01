@@ -284,31 +284,34 @@ def figure_f4():
     fig, ax = plt.subplots(figsize=(6.4, 5.0))
     fig.subplots_adjust(left=0.08, right=0.97, top=0.97, bottom=0.1)
     e1, e2, e3 = draw_map(ax)
-    # a path that follows edge 2 out from the meeting point, wobbling off it
+    # a steered path held just on the ordered (subcritical) side of edge 1,
+    # drifting about that target and corrected back toward it
     rng = rng_for(4)
-    line = e2[10:190]
+    line = e1[25:188]
     tang = np.gradient(line, axis=0)
-    norm = np.column_stack([-tang[:, 1], tang[:, 0]])
+    norm = np.column_stack([-tang[:, 1], tang[:, 0]])   # points into the order
     norm /= np.linalg.norm(norm, axis=1, keepdims=True)
-    wob = 0.045 * np.sin(np.linspace(0, 5 * np.pi, len(line)))
-    wob += 0.006 * gaussian_filter(rng.standard_normal(len(line)), 3)
-    path = line + norm * wob[:, None]
+    offset = 0.045
+    dev = 0.024 * np.sin(np.linspace(0, 5 * np.pi, len(line)))
+    dev += 0.004 * gaussian_filter(rng.standard_normal(len(line)), 3)
+    target = line + norm * offset
+    path = line + norm * (offset + dev)[:, None]
     ax.plot(path[:, 0], path[:, 1], color=GREEN, lw=2.0, ls=(0, (5, 2)))
     ax.add_patch(FancyArrowPatch(path[-2], path[-1] + (path[-1] - path[-2]) * 4,
                                  arrowstyle="-|>", mutation_scale=14,
                                  color=GREEN, lw=2.0))
-    # correction arrows where the path strays furthest
-    idx = [i for i in range(1, len(wob) - 1)
-           if abs(wob[i]) > abs(wob[i - 1]) and abs(wob[i]) >= abs(wob[i + 1])]
+    # correction arrows where the path strays furthest from its target
+    idx = [i for i in range(1, len(dev) - 1)
+           if abs(dev[i]) > abs(dev[i - 1]) and abs(dev[i]) >= abs(dev[i + 1])]
     for i in idx:
         p = path[i]
-        q = line[i]
-        ax.add_patch(FancyArrowPatch(p, p + (q - p) * 0.85,
-                                     arrowstyle="-|>", mutation_scale=13,
-                                     color=HEAD, lw=1.6))
-    ax.text(0.97, 0.60, "drift, then a\ncorrection back\ntoward the edge",
-            color=HEAD, fontsize=9.5, ha="right", va="top")
-    ax.text(0.64, 0.74, "path", color=GREEN, fontsize=10.5)
+        q = target[i]
+        ax.add_patch(FancyArrowPatch(p, p + (q - p) * 0.9,
+                                     arrowstyle="-|>", mutation_scale=12,
+                                     color=HEAD, lw=1.5))
+    ax.text(0.06, 0.68, "steered, and held\njust on the ordered\nside of the edge",
+            color=HEAD, fontsize=9.5, ha="left", va="top")
+    ax.text(0.36, 0.56, "path", color=GREEN, fontsize=10.5)
     return [save_svg(fig, "compass-f4.svg")]
 
 

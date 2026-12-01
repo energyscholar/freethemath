@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exploring complexity at the edge — the Criticality Compass</title>
+<meta name="description" content="A short video on why complexity is so hard to pin down, then five pictures showing how the Criticality Compass is designed to explore complexity at the edge between order and disorder.">
+<meta name="author" content="Bruce Stephenson">
+<link rel="canonical" href="https://freethemath.org/compass/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Exploring complexity at the edge: the Criticality Compass">
+<meta property="og:description" content="Complexity lives between order and disorder. The Criticality Compass is designed to find that edge, read how far a system is from it, and help keep it there.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freethemath.org/compass/">
+<meta property="og:image" content="https://freethemath.org/img/compass-thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exploring complexity at the edge: the Criticality Compass">
+<meta name="twitter:description" content="Complexity lives between order and disorder. The Criticality Compass is designed to find that edge, read how far a system is from it, and help keep it there.">
+<meta name="twitter:image" content="https://freethemath.org/img/compass-thumb.png">
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #cbd5e1;
+  --heading: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #334155;
+  --link: #60a5fa;
+  --blue: #3b82f6;
+  --amber: #f59e0b;
+  --cyan: #06b6d4;
+  --tt-bg: #1a2744;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --heading: #0f172a;
+    --muted: #475569;
+    --dim: #cbd5e1;
+    --link: #1d4ed8;
+    --tt-bg: #ffffff;
+  }
+  /* figures keep their dark slate frame in both themes */
+  figure { color: #cbd5e1; }
+  figure figcaption { color: #cbd5e1; }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
+h1, h2, h3 { color: var(--heading); font-weight: 650; line-height: 1.2; }
+h1 { font-size: 2.4rem; letter-spacing: -0.02em; text-align: center; }
+h2 { font-size: 1.6rem; margin: 3rem 0 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--dim); }
+h3 { font-size: 1.25rem; margin: 2.5rem 0 0.8rem; }
+p { margin-bottom: 1rem; }
+strong { color: var(--heading); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, .tip:focus-visible {
+  outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 3px;
+}
+.lead { font-size: 1.15rem; color: var(--heading); max-width: 36em; margin: 1rem auto 1.5rem; text-align: center; }
+blockquote, q { color: var(--heading); }
+
+/* Video: responsive 16:9 */
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-links { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; text-align: center; }
+.video-links a { margin: 0 0.5rem; }
+.video-note { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 0.2rem; }
+
+/* Figures */
+figure {
+  background: var(--card); border: 1px solid #334155; border-radius: 12px;
+  overflow: hidden; margin: 1.5rem 0;
+}
+figure img { display: block; width: 100%; height: auto; }
+figure.narrow img { max-width: 520px; margin: 0 auto; }
+figcaption { font-size: 0.85rem; color: #94a3b8; padding: 0.6rem 1rem 0.8rem; border-top: 1px solid #334155; }
+.tag { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; font-weight: 700; color: #f59e0b; margin-right: 0.35em; }
+
+.posit { border-left: 3px solid var(--amber); padding: 0.4rem 0 0.4rem 1.1rem; margin: 1.5rem 0; color: var(--heading); }
+.footnote { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
+
+/* Contact */
+.byline { font-size: 0.98rem; }
+.byline .name { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.contact-links { list-style: none; margin: 0.6rem 0 1rem; }
+.contact-links li { margin: 0.2rem 0; overflow-wrap: anywhere; }
+
+footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--dim); text-align: center; font-size: 0.85rem; color: var(--muted); }
+footer p { margin: 0 auto 0.6rem; }
+
+/* Tooltips */
+.tip { position: relative; border-bottom: 1px dotted var(--muted); cursor: help; }
+.tip .tt {
+  display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: var(--tt-bg); border: 1px solid var(--muted); border-radius: 8px;
+  padding: 0.55rem 0.8rem; font-size: 0.82rem; font-weight: 400; color: var(--text);
+  width: max-content; max-width: 300px; z-index: 10; line-height: 1.5; text-align: left;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+.tip:hover .tt, .tip:focus .tt { display: block; }
+
+/* Citation superscripts and reference list */
+.fn { font-size: 0.65em; vertical-align: super; line-height: 0; color: var(--muted); margin-left: 1px; }
+.fn:hover { color: var(--text); }
+.notes { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+.notes ol { padding-left: 1.4rem; }
+.notes li { margin-bottom: 0.35rem; overflow-wrap: anywhere; }
+.notes a { color: var(--muted); }
+.notes a.doi { color: var(--link); }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1.12rem; }
+  .lead { font-size: 1.02rem; }
+  .tip .tt { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; transform: none; max-width: none; width: auto; }
+  figure.narrow img { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Exploring complexity at the edge</h1>
+  <p class="lead">What makes something complex? Sabine Hossenfelder calls it the biggest gap in science, and her video below explains why.</p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/KPUZiWMNe-g" title="Sabine Hossenfelder: The Biggest Gap in Science: Complexity" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="video-links"><a href="https://www.youtube.com/watch?v=KPUZiWMNe-g">Watch on YouTube</a> · <a href="#now-what">Skip the video →</a></p>
+  <p class="video-note">The last two minutes or so (from about 16:20) are a sponsor message.</p>
+</header>
+
+<main>
+<h2 id="now-what">OK, I watched the video. Now what?</h2>
+<p>Sabine's point is that nobody yet has a convincing way to measure complexity.<sup><a class="fn" href="#n1" id="r1">1</a></sup> This page does not claim to fill that gap. It takes one idea from her video, the interesting middle between order and disorder, and follows it to an open question in science: does the complexity a system actually achieves peak at that middle? The Criticality Compass is a tool built to explore that question.</p>
+
+<section id="middle">
+  <h3>Order, disorder, and the interesting middle</h3>
+  <p>At about 1:45, Sabine pours milk into coffee. At first the two sit apart: tidy, and simple. At the end they are fully mixed: uniform, and simple again. The swirls in between are the interesting part. Complexity, she says, sits <q>between strict order and maximum disorder</q>.</p>
+  <p>The coffee is an analogy for <em>in between</em>, not a critical point. Physics has a sharper version of the same picture. Take a magnet. When it is cold, its tiny atomic magnets all line up: order. When it is hot, they point every which way: disorder. Going from one to the other is a <span class="tip" tabindex="0">phase transition<span class="tt">A change in a material's overall behaviour when a setting crosses a threshold, like water freezing or a magnet losing its magnetism.</span></span>.</p>
+  <p>At one exact temperature in between, the magnet sits at its critical point. It is neither ordered nor disordered. Patches of aligned atoms form at every size, from a few atoms to the whole sample. Being poised at that point is called <span class="tip" tabindex="0">criticality<span class="tt">The state of a system poised exactly at the boundary between two kinds of behaviour, such as order and disorder.</span></span>.</p>
+  <figure>
+    <img src="../img/compass-f1.svg" width="605" height="259" alt="Three square snapshots of a simulated magnet. Left: almost every cell is the same colour, all aligned. Middle, outlined in amber: patches of both colours in every size, from single cells to large blobs. Right: a fine speckle of both colours with no large patches.">
+    <figcaption><span class="tag">Simulated</span>Three snapshots of a simple model magnet. Cold (left) it is ordered; hot (right) it is disordered; at the critical point (middle) it forms patches of every size.</figcaption>
+  </figure>
+  <p class="posit">Here is the idea this page is built on. Criticality is the point of greatest complexity, between the ordered and the disordered state.</p>
+  <p>That is a long-standing idea with strong support. It is not settled fact, and the last section says where it stands.</p>
+</section>
+
+<section id="gauge">
+  <h3>A gauge: how far from the edge?</h3>
+  <p>Sabine lists what we expect of complex systems. One is that they sit near an edge. At about 10:23, as she quotes Kauffman, the most complex systems seem to live on the edge of chaos.<sup><a class="fn" href="#n2" id="r2">2</a></sup> Her recap at about 11:51 is short: <q>the closer the more complex</q>.</p>
+  <p>So closeness matters, and closeness can be measured. Physics already knows that near a critical point a system recovers more slowly from small knocks, and its swings grow. The <a href="../">front page of this site</a> shows those signs as warnings. They are background physics, not the Compass's method.</p>
+  <p>The Compass is designed to read the distance itself, from a system's data. A reading like that is meant to be, in effect, a measure of a system's <strong>potential for complexity</strong>. That is Sabine's baby, more complex than a clockwork for <q>what it could go on to do</q> (about 1:15).</p>
+  <figure>
+    <img src="../img/compass-f2.svg" width="605" height="403" alt="A half-circle dial above the three magnet snapshots. The dial runs from blue on the left, labelled ordered, through an amber band at the top, labelled the edge, to grey on the right, labelled disordered. Its needle points into the blue, part way toward the edge. A marker under the snapshots reads: this system.">
+    <figcaption><span class="tag">Schematic</span>A gauge over the magnets of Figure 1. The needle shows where one system sits between order and disorder, and how far it is from the edge.</figcaption>
+  </figure>
+  <p>The evidence for this is good. At the edge of chaos, a close cousin of the critical point, networks of simple units compute best.<sup><a class="fn" href="#n3" id="r3">3</a></sup> The range of signals a network can respond to is widest at criticality.<sup><a class="fn" href="#n4" id="r4">4</a>,<a class="fn" href="#n5" id="r5">5</a></sup> Living brains appear to sit just below it.<sup><a class="fn" href="#n6" id="r6">6</a></sup></p>
+  <p>The evidence is strongest for capacity: near the edge, systems can compute, respond and learn best. Whether the complexity they actually achieve also peaks there is still an open question.</p>
+  <p>So criticality is the opportunity, not the whole story. A plain magnet at its critical temperature is exactly critical, yet it learns nothing and does nothing, like Sabine's rock. Closeness to criticality measures potential, not achieved complexity.</p>
+</section>
+
+<section id="crossroads">
+  <h3>Sometimes the edge is a crossroads</h3>
+  <p>A magnet has one main setting, its temperature, so its edge is a single point on a line. Most real systems have several settings. A power grid has its load and its supply. A leaf responds to light, water and air.</p>
+  <p>With two settings, the picture becomes a map. Each kind of behaviour fills its own region, and the edges between regions are lines. Lines can meet. Edges that meet like this are the subject of <span class="tip" tabindex="0">multicriticality<span class="tt">Criticality with several settings at once, where two or more edges between kinds of behaviour meet at one point.</span></span>.</p>
+  <figure class="narrow">
+    <img src="../img/compass-f3.svg" width="461" height="360" alt="A map with setting 1 across and setting 2 up. Three shaded regions are labelled one kind of order, another kind of order, and disorder. Three amber edge lines separate them and meet at a single white dot, labelled edges meet here.">
+    <figcaption><span class="tag">Schematic</span>A map with two settings. Three kinds of behaviour fill three regions. The amber edges between them meet at one point.</figcaption>
+  </figure>
+  <p>Those meeting places may be where the richest behaviour is. Several kinds of order are close at hand at once, and a small nudge can tip the system toward any of them. So in real systems the edge is often not one line but a crossroads.</p>
+  <p>Finding and following that kind of edge is what the Compass is designed for. It is built for criticality with several settings at once.<sup><a class="fn" href="#n7" id="r7">7</a></sup> A single sharp tipping point is meant to be a side result, not its purpose.</p>
+</section>
+
+<section id="tiller">
+  <h3>A tiller: staying on the edge</h3>
+  <p>Finding the edge is half the job. Real systems drift. Temperatures change, loads rise, cells age. A system on the edge today may be off it tomorrow.</p>
+  <p>So the Compass has a second aim. It is designed to give <span class="tip" tabindex="0">feedback<span class="tt">Information about a system's current state, handed back so it can change what happens next.</span></span> while the system runs, so that a person or a controller can follow the edge. Think of a hand on a tiller, making small corrections as the boat drifts.</p>
+  <p>That means the Compass is meant to be an active tool, not just a passive measuring instrument. It is designed to steer a system and hold it near the edge, just <span class="tip" tabindex="0">subcritical<span class="tt">Just on the ordered side of the edge.</span></span>, which is where living brains appear to sit.<sup><a class="fn" href="#n6">6</a></sup></p>
+  <figure class="narrow">
+    <img src="../img/compass-f4.svg" width="461" height="360" alt="The two-setting map again. A dashed green path runs along the amber edge between one kind of order and disorder, staying just inside the ordered side and heading toward the meeting point. It wanders a little; small white arrows at each wander point it back to its course. A label reads: steered, and held just on the ordered side of the edge.">
+    <figcaption><span class="tag">Schematic</span>The map of Figure 3. A steered path (green) follows one edge toward the crossroads, held just on its ordered side. When it drifts, a correction (white arrows) brings it back.</figcaption>
+  </figure>
+  <p>Sabine names feedback too. At about 11:29 she says that feedback, the way complex systems learn and adapt, seems <q>missing from the measures</q> of complexity we have. The Compass's kind of feedback is different, and it is worth saying plainly. Her feedback is the system changing itself. The Compass's feedback is meant to be an instrument reading, handed back to whoever runs the system. The link is a shared idea, not an answer to her point.</p>
+  <p>The same reading can serve two opposite purposes. For some systems, such as power grids and heart rhythms, the edge is a danger to stay clear of. For others, such as brains, leaves and living things, it is where the interesting behaviour lives. Either way, you need to know where the edge is.</p>
+</section>
+
+<section id="leaf">
+  <h3>A living example: a leaf</h3>
+  <p>A leaf breathes through tiny pores that open and close. Peak and colleagues filmed cocklebur leaves by the faint glow of their chlorophyll.<sup><a class="fn" href="#n8" id="r8">8</a></sup> Under some conditions, patches of leaf pores acted together, opening and closing in rich, complicated patterns. Statistically, the patches behaved like simple computers built from many cells.</p>
+  <p>We read this as a leaf working near an edge of the kind this page describes. That reading is ours. The paper itself does not mention criticality.</p>
+  <figure class="narrow">
+    <img src="../img/compass-f5.svg" width="518" height="302" alt="A drawing of a leaf covered in a grid of small dots. Bright cyan dots, the open pores, cluster in irregular patches; dark dots, the closed pores, fill the spaces between them.">
+    <figcaption><span class="tag">Schematic</span>Not data. A leaf with patches of open (cyan) and closed (dark) pores, of the kind Peak and colleagues imaged.</figcaption>
+  </figure>
+</section>
+
+<section id="stands">
+  <h3>Where this stands</h3>
+  <p>Here is the idea again. Criticality is the point of greatest complexity, between order and disorder. Closeness to it is a measure of a system's potential for complexity. That is a long-standing idea with strong support, and it is still argued about.</p>
+  <p>The best-known claim that evolution pushes systems to the edge of chaos did not hold up when it was re-tested,<sup><a class="fn" href="#n9" id="r9">9</a></sup> and whether complexity really peaks at a critical point is still an open question.<sup><a class="fn" href="#fn-edge" id="r-edge">*</a></sup></p>
+  <p>Whether the complexity systems actually achieve also peaks at criticality is an open question in science. The Criticality Compass is a tool built to explore this open question.</p>
+  <p>The Compass itself is a design. The published design note describes its first stage: a verdict of <em>at the edge, not at it, or can't tell yet</em>, for edges with several settings.<sup><a class="fn" href="#n7">7</a></sup> Reading a distance and steering along the edge are the design's further goals. Nothing in it has yet been shown to work.</p>
+  <p class="footnote" id="fn-edge">* <em>Edge of chaos</em> (from the study of dynamics) and <em>critical point</em> (from the study of phase transitions) are related ideas, not the same idea. This page uses the critical point. <a href="#r-edge" aria-label="Back to text">↑</a></p>
+</section>
+
+<h2 id="references">References</h2>
+<section class="notes" aria-label="References">
+  <ol>
+    <li id="n1">S. Hossenfelder, <em>The Biggest Gap in Science: Complexity</em>, YouTube video, 18:46. <a class="doi" href="https://www.youtube.com/watch?v=KPUZiWMNe-g">youtube.com/watch?v=KPUZiWMNe-g</a> <a href="#r1" aria-label="Back to text">↑</a></li>
+    <li id="n2">S. Kauffman, <em>The Origins of Order</em>, Oxford University Press (1993). <a href="#r2" aria-label="Back to text">↑</a></li>
+    <li id="n3">N. Bertschinger &amp; T. Natschläger, “Real-time computation at the edge of chaos in recurrent neural networks”, <em>Neural Computation</em> 16(7):1413–1436 (2004). <a class="doi" href="https://doi.org/10.1162/089976604323057443">doi:10.1162/089976604323057443</a> <a href="#r3" aria-label="Back to text">↑</a></li>
+    <li id="n4">O. Kinouchi &amp; M. Copelli, “Optimal dynamical range of excitable networks at criticality”, <em>Nature Physics</em> 2(5):348–351 (2006). <a class="doi" href="https://doi.org/10.1038/nphys289">doi:10.1038/nphys289</a> <a href="#r4" aria-label="Back to text">↑</a></li>
+    <li id="n5">W. L. Shew &amp; D. Plenz, “The functional benefits of criticality in the cortex”, <em>The Neuroscientist</em> 19(1):88–100 (2013). <a class="doi" href="https://doi.org/10.1177/1073858412445487">doi:10.1177/1073858412445487</a> <a href="#r5" aria-label="Back to text">↑</a></li>
+    <li id="n6">V. Priesemann et al., “Spike avalanches in vivo suggest a driven, slightly subcritical brain state”, <em>Frontiers in Systems Neuroscience</em> 8:108 (2014). <a class="doi" href="https://doi.org/10.3389/fnsys.2014.00108">doi:10.3389/fnsys.2014.00108</a> <a href="#r6" aria-label="Back to text">↑</a></li>
+    <li id="n7">B. Stephenson, <em>The Criticality Compass: design of an instrument for finding and following multivariate criticality — design note</em>, v0.1, Zenodo (2026). <a class="doi" href="https://doi.org/10.5281/zenodo.23965604">doi:10.5281/zenodo.23965604</a> <a href="#r7" aria-label="Back to text">↑</a></li>
+    <li id="n8">D. Peak, J. D. West, S. M. Messinger &amp; K. A. Mott, “Evidence for complex, collective dynamics and emergent, distributed computation in plants”, <em>PNAS</em> 101(4):918–922 (2004). <a class="doi" href="https://doi.org/10.1073/pnas.0307811100">doi:10.1073/pnas.0307811100</a> <a href="#r8" aria-label="Back to text">↑</a></li>
+    <li id="n9">M. Mitchell, P. T. Hraber &amp; J. P. Crutchfield, “Revisiting the edge of chaos: evolving cellular automata to perform computations”, <em>Complex Systems</em> 7(2):89–130 (1993). <a href="#r9" aria-label="Back to text">↑</a></li>
+  </ol>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="byline">
+    <p><span class="name">Bruce Stephenson</span> — Independent researcher, critical transitions and early-warning signals. B.A. Physics, Reed College.</p>
+    <ul class="contact-links">
+      <li>ORCID: <a href="https://orcid.org/0009-0005-6842-6686">0009-0005-6842-6686</a></li>
+      <li><a href="mailto:energyscholar@gmail.com">energyscholar@gmail.com</a></li>
+      <li><a href="https://linkedin.com/in/stephensonbruce">linkedin.com/in/stephensonbruce</a></li>
+    </ul>
+    <p>Available for interviews — on record, on background, or deep technical walkthrough.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Figures are generated from simulated or schematic data. <a href="../">Free The Math</a></p>
+</footer>
+</div>
+</body>
+</html>
